@@ -7,8 +7,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
     // console.log('request body', req.body)
 
-    const { name, email, pconfig
-         assword } = req.body;
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
         res.status(400);
@@ -34,13 +33,10 @@ const registerUser = asyncHandler(async (req, res) => {
 
     //Encrypting Password before saving to DB
 
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt)
-
 
     //creating new user
     const user = await User.create({
-        name, email, password: hashedPassword
+        name, email, password: password
     })
 
     if (user) {
