@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const bcrypt = require("bcryptjs");
 
 const userSchema = mongoose.Schema(
     {
@@ -38,7 +39,24 @@ const userSchema = mongoose.Schema(
 
     {
         timestamps: true
-    })
+    }
+)
+
+// Encrypt password before saving to DB
+// Below fucntion is a way to execute some code before saving the data to DB. Here we are hashing the password before saving to DB.
+
+
+userSchema.pre("save", async function () {
+    // if password isn't modified, just continue
+    if (!this.isModified("password")) {
+        return;
+    }
+    // Encrypting password before saving to DB
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(this.password, salt);
+    this.password = hashedPassword;
+    // no need to call next() when using async middleware
+})
 
 
 const User = mongoose.model('User', userSchema);

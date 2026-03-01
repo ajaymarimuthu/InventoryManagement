@@ -5,16 +5,18 @@ const mongoose = require("mongoose")
 const bodyParser = require("body-parser")
 const userRoute = require('./routes/userRoute');
 const errorHandler = require("./middleWare/errorMiddleware");
-
+const cookieParser = require("cookie-parser")
 
 
 const app = express();
 
 //middlewares
 app.use(express.json())
+app.use(cookieParser())
 app.use(cors())
 app.use(express.urlencoded({ extended: false }))
 app.use(bodyParser.json())
+
 
 //Routes middleware
 app.use('/api/users', userRoute)
